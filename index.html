@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>梁冬晴 Leung Tung Ching — 履歷 / CV</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{
+  --ink:#191817;
+  --sub:#55504a;
+  --light:#8b857c;
+  --accent:#a85c38;
+  --rule:#dbd4c8;
+  --paper:#ffffff;
+  --bg:#e9e6e0;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{
+  background:var(--bg);
+  color:var(--ink);
+  font-family:"Microsoft JhengHei","PingFang TC","Noto Sans TC",sans-serif;
+  font-size:12.2px;
+  line-height:1.66;
+  -webkit-font-smoothing:antialiased;
+}
+a{color:inherit}
+/* ---------- toolbar ---------- */
+.toolbar{
+  position:sticky;top:0;z-index:50;
+  display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+  padding:10px 16px;
+  background:rgba(255,255,255,.88);
+  backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--rule);
+  font-size:13px;
+}
+.toolbar .tb-title{font-weight:700;letter-spacing:.04em;margin-right:auto;color:var(--ink)}
+.toolbar .tb-title span{font-weight:400;color:var(--light);margin-left:8px;font-size:12px}
+.btn{
+  border:1px solid var(--rule);background:#fff;color:var(--ink);
+  padding:6px 14px;border-radius:999px;cursor:pointer;
+  font-family:inherit;font-size:12.5px;letter-spacing:.02em;transition:.18s;
+}
+.btn:hover{border-color:var(--accent);color:var(--accent)}
+.btn.active{background:var(--ink);color:#fff;border-color:var(--ink)}
+.btn.primary{background:var(--accent);color:#fff;border-color:var(--accent)}
+.btn.primary:hover{background:#8f4b2c;border-color:#8f4b2c;color:#fff}
+
+/* ---------- sheet ---------- */
+.deck{padding:26px 0 20px}
+.sheet{
+  width:210mm;min-height:297mm;
+  margin:0 auto 26px;
+  background:var(--paper);
+  box-shadow:0 10px 34px rgba(40,32,20,.14);
+  position:relative;overflow:hidden;
+}
+.pad{padding:12mm 14mm 9mm;display:flex;flex-direction:column;height:100%;min-height:297mm}
+
+/* ---------- header ---------- */
+.head{display:flex;justify-content:space-between;align-items:flex-start;gap:10mm}
+.name h1{font-size:38px;line-height:1.12;letter-spacing:.1em;font-weight:700}
+.name .latin{font-family:Georgia,"Times New Roman",serif;font-size:12px;letter-spacing:.22em;color:var(--light);margin-top:6px}
+.name .role{font-size:14.5px;margin-top:12px;letter-spacing:.02em}
+.name .tags{margin-top:5px;font-size:11.6px;color:var(--accent);letter-spacing:.08em}
+.photo{flex:0 0 auto}
+.photo img{width:33mm;height:41.5mm;object-fit:cover;object-position:50% 18%;display:block;border:1px solid var(--rule);filter:saturate(.92) contrast(1.02)}
+
+/* ---------- contact ---------- */
+.contact{
+  display:flex;flex-wrap:wrap;gap:3px 14px;
+  margin-top:6mm;padding:6px 0;
+  border-top:1px solid var(--ink);border-bottom:1px solid var(--rule);
+  font-size:11.15px;color:var(--sub);
+}
+.contact b{color:var(--ink);font-weight:600;letter-spacing:.06em;margin-right:6px;font-size:10px;text-transform:uppercase;letter-spacing:.04em}
+.contact a{text-decoration:none}
+
+/* ---------- columns ---------- */
+.cols{display:grid;grid-template-columns:53mm 1fr;gap:8mm;margin-top:5.5mm;flex:1}
+.side>section,.main>section{margin-bottom:5mm}
+.sec-title{
+  font-size:11px;letter-spacing:.18em;font-weight:700;text-transform:uppercase;
+  color:var(--accent);margin-bottom:8px;padding-bottom:5px;border-bottom:1px solid var(--rule);
+}
+.main .sec-title{font-size:12px;letter-spacing:.1em;color:var(--ink)}
+.main .sec-title::after{content:"";display:block;width:26px;height:2px;background:var(--accent);margin-top:-1px}
+
+/* ---------- entries ---------- */
+.entry{margin-bottom:4.6mm}
+.entry:last-child{margin-bottom:0}
+.entry .top{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.entry .org{font-size:13.4px;font-weight:700;letter-spacing:.01em}
+.entry .date{font-size:10.8px;color:var(--light);white-space:nowrap;letter-spacing:.04em}
+.entry .sub{font-size:11.6px;color:var(--sub);margin-top:1px}
+.entry .note{font-size:11.2px;color:var(--accent);margin-top:2px}
+ul{list-style:none;margin-top:4px}
+li{position:relative;padding-left:11px;font-size:11.5px;line-height:1.66;color:#2b2926}
+li::before{content:"";position:absolute;left:0;top:.62em;width:4px;height:1px;background:var(--light)}
+
+.profile{font-size:11.9px;line-height:1.78;text-align:justify;color:#26241f}
+
+.skill{margin-bottom:6px}
+.skill .k{font-size:11.4px;font-weight:700;letter-spacing:.04em}
+.skill .v{font-size:11.1px;color:var(--sub);line-height:1.62}
+.chips{display:flex;flex-wrap:wrap;gap:4px;margin-top:5px}
+.chip{border:1px solid var(--rule);border-radius:2px;padding:1px 6px;font-size:10.4px;color:#3a3733;letter-spacing:.02em}
+
+/* ---------- page 2 ---------- */
+.stack{display:flex;flex-direction:column;min-height:297mm;padding:12mm 14mm 9mm}
+.p2head{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:1px solid var(--ink);padding-bottom:6px}
+.p2head h2{font-size:20px;letter-spacing:.14em;font-weight:700}
+.p2head .sub{font-size:10.6px;letter-spacing:.2em;color:var(--light);text-transform:uppercase;text-align:right;line-height:1.6}
+.lead{font-size:11.8px;color:var(--sub);margin:6mm 0 3mm;line-height:1.8}
+.tip-line{font-size:9.8px;letter-spacing:.08em;color:var(--accent);margin-bottom:4mm}
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:5mm 5mm}
+.card{border:1px solid var(--rule);background:#fff;display:flex;flex-direction:column}
+a.frame{display:block;width:100%;aspect-ratio:2480/3507;background:#fff;overflow:hidden;padding:2.4mm;cursor:zoom-in;transition:.18s}
+a.frame:hover{background:#faf7f2}
+a.frame img{width:100%;height:100%;object-fit:contain;display:block;filter:contrast(1.06)}
+.card .cap{padding:2.2mm 3mm 3mm;border-top:1px solid #ece7de}
+.card .cap .t{font-size:11px;font-weight:700;letter-spacing:.02em}
+.card .cap .d{font-size:9.8px;color:var(--light);margin-top:1px;letter-spacing:.06em}
+.p2foot{margin-top:auto;padding-top:6mm;border-top:1px solid var(--rule);display:flex;justify-content:space-between;font-size:10.4px;color:var(--light);letter-spacing:.06em}
+.card.more{border-style:dashed;background:#fbf9f4;justify-content:center}
+.card.more .frame{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:2.5mm;text-align:center}
+.card.more .big{font-size:15px;font-weight:700;letter-spacing:.12em}
+.card.more .small{font-size:9.8px;color:var(--light);letter-spacing:.1em;line-height:1.7}
+
+/* ---------- motion / AI / QR cards ---------- */
+.card.motion,.card.qr{background:#fbf9f4;justify-content:center}
+.card.motion .frame,.card.qr .frame{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:2mm;text-align:center;padding:2.4mm}
+.card.motion .frame{cursor:default}
+.card.qr .frame{cursor:zoom-in}
+.card.motion .play{
+  width:12mm;height:12mm;border:1.4px solid var(--accent);border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  color:var(--accent);font-size:13px;line-height:1;padding-left:1px;margin-bottom:1mm;
+}
+.card.motion .big,.card.qr .big{font-size:11.4px;font-weight:700;letter-spacing:.03em;line-height:1.45}
+.card.motion .small,.card.qr .small{font-size:9.4px;color:var(--light);letter-spacing:.06em;line-height:1.6}
+.card.qr img.qr{width:21mm;height:21mm;display:block;margin-bottom:1mm;border:1px solid var(--rule);background:#fff;padding:1mm}
+.card.qr .url{font-size:8.8px;color:var(--accent);word-break:break-all;letter-spacing:0;line-height:1.4}
+.p2foot .pf{color:var(--accent)}
+@media print{
+  .card.motion .play{width:9mm;height:9mm;font-size:10px}
+  .card.motion .big,.card.qr .big{font-size:9.2px}
+  .card.motion .small,.card.qr .small{font-size:7.8px}
+  .card.qr img.qr{width:16mm;height:16mm}
+}
+
+/* ---------- certificates section (screen only) ---------- */
+.docs{
+  width:210mm;margin:0 auto 40px;background:#fff;
+  border:1px solid var(--rule);box-shadow:0 10px 34px rgba(40,32,20,.10);
+  padding:11mm 14mm 12mm;
+}
+.docs h3{font-size:17px;letter-spacing:.14em;font-weight:700}
+.docs .kicker{font-size:9.5px;letter-spacing:.22em;color:var(--accent);font-weight:700;margin-bottom:6px}
+.docs .dlead{font-size:11.4px;color:var(--sub);margin:5mm 0 6mm;line-height:1.85}
+.doc-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:5mm}
+.doc{border:1px solid var(--rule);background:#fff;text-decoration:none;display:flex;flex-direction:column;transition:.18s}
+.doc:hover{border-color:var(--accent);transform:translateY(-2px);box-shadow:0 8px 20px rgba(40,32,20,.10)}
+.doc .thumb{aspect-ratio:3/4;overflow:hidden;border-bottom:1px solid #ece7de;background:#faf8f4;padding:2.2mm}
+.doc .thumb img{width:100%;height:100%;object-fit:contain;display:block}
+.doc .thumb.wide{aspect-ratio:1.414/1}
+.doc .dt{padding:2.4mm 3mm 3mm;margin-top:auto}
+.doc .dt strong{display:block;font-size:10.8px;line-height:1.5;letter-spacing:.02em}
+.doc .dt span{display:block;font-size:9.2px;color:var(--light);margin-top:2px;letter-spacing:.06em}
+.doc .dt em{display:inline-block;font-style:normal;font-size:9px;color:var(--accent);border:1px solid rgba(168,92,56,.4);padding:0 4px;margin-top:4px}
+.docs .dnote{font-size:10px;color:var(--light);margin-top:6mm;line-height:1.85;letter-spacing:.02em}
+
+/* ---------- language ---------- */
+.lang-han .hans,.lang-han .en{display:none}
+.lang-hans .han,.lang-hans .en{display:none}
+.lang-en .han,.lang-en .hans{display:none}
+.lang-en .profile{font-size:11.6px;line-height:1.72}
+.lang-en li{font-size:11.2px;line-height:1.64}
+.lang-en .skill .v{font-size:10.9px}
+
+/* ---------- print ---------- */
+@page{size:A4;margin:0}
+@media print{
+  body{background:#fff}
+  .toolbar,.hint,.docs,.tip-line,.wonly,.card.more{display:none!important}
+  .gallery{grid-template-columns:repeat(4,1fr);gap:4mm 4mm}
+  a.frame{padding:1.4mm}
+  .card .cap{padding:1.6mm 2.2mm 2.2mm}
+  .card .cap .t{font-size:9.4px}
+  .card .cap .d{font-size:8.4px}
+  .deck{padding:0}
+  .sheet{
+    width:210mm;height:297mm;min-height:0;
+    margin:0;box-shadow:none;
+    break-after:page;page-break-after:always;
+  }
+  .sheet:last-of-type{break-after:auto;page-break-after:auto}
+  a.frame{background:#fff;cursor:default}
+}
+</style>
+</head>
+<body class="lang-han">
+
+<div class="toolbar">
+  <div class="tb-title">梁冬晴 · 履歷 <span>Leung Tung Ching — CV</span></div>
+  <button class="btn active" id="btnHan"  onclick="setLang('han')">繁體中文</button>
+  <button class="btn"        id="btnHans" onclick="setLang('hans')">简体中文</button>
+  <button class="btn"        id="btnEn"   onclick="setLang('en')">English</button>
+  <button class="btn primary" onclick="window.print()">列印 / 存成 A4 PDF</button>
+</div>
+
+<div class="deck">
+
+<!-- ================= 繁體中文 · P1 ================= -->
+<div class="sheet han">
+ <div class="pad">
+  <div class="head">
+    <div class="name">
+      <h1>梁冬晴</h1>
+      <div class="latin">Leung Tung Ching</div>
+      <div class="role">動畫及視覺特效高級文憑 · 2026 畢業生</div>
+      <div class="tags">角色設計　／　2D・3D 動畫　／　AI 內容製作</div>
+    </div>
+    <div class="photo"><img src="assets/photo.jpg" alt="梁冬晴"></div>
+  </div>
+
+  <div class="contact">
+    <div><b>Tel / WhatsApp / WeChat</b>＋852 92655291</div>
+    <div><b>Email</b><a href="mailto:p54017432@gmail.com">p54017432@gmail.com</a></div>
+    <div><b>作品集</b><a href="https://grafx3307.github.io/cammyleung-pages/" target="_blank" rel="noopener" style="color:var(--accent);text-decoration:none;border-bottom:1px solid rgba(168,92,56,.4)">線上觀看 · 掃 QR</a></div>
+    <div><b>所在地</b>香港 · 天水圍</div>
+  </div>
+
+  <div class="cols">
+    <aside class="side">
+      <section>
+        <div class="sec-title">專業技能</div>
+        <div class="skill"><div class="k">動畫製作</div><div class="v">2D 動畫、角色設定稿（三視圖／表情／解剖細節）、分鏡與 Previsualization、Motion &amp; Performance、後期剪輯合成</div></div>
+        <div class="skill"><div class="k">美術基礎</div><div class="v">人體結構、五官與手部素描、動物解剖觀察、構圖與 Mise-en-scène</div></div>
+        <div class="skill"><div class="k">3D 製作</div><div class="v">角色建模、3D Avatar 設計與造型調整</div></div>
+        <div class="skill"><div class="k">數碼與 AI</div><div class="v">AI 圖像／動畫生成工具、社交媒體內容製作</div></div>
+        <div class="skill"><div class="k">軟件</div><div class="v">Adobe After Effects、Adobe Photoshop</div></div>
+      </section>
+      <section>
+        <div class="sec-title">求職意向</div>
+        <div class="skill"><div class="v">期望薪酬：面議 —— 初畢業以學習及累積實戰經驗為先<br>可到職日期：即時<br>工作態度：不怕辛苦，願意配合加班、輪班及外勤</div></div>
+      </section>
+      <section>
+        <div class="sec-title">語言</div>
+        <div class="skill"><div class="v">粵語（母語）<br>普通話（會話及簡報）<br>英語（DSE 英文 2，會話 4）</div></div>
+      </section>
+      <section>
+        <div class="sec-title">工作特質</div>
+        <div class="chips">
+          <span class="chip">準時交付</span><span class="chip">主動學習</span>
+          <span class="chip">團隊協作</span><span class="chip">細節導向</span>
+        </div>
+        <div class="v" style="font-size:10.8px;color:var(--sub);margin-top:5px;line-height:1.6">團隊協作單元獲 Merit 評級；實習導師評語：「聰明用功，好學自律，謙虛有禮，盡責守時」。</div>
+      </section>
+    </aside>
+
+    <div class="main">
+      <section>
+        <div class="sec-title">個人簡介</div>
+        <p class="profile">應屆香港知專設計學院（HKDI）動畫及視覺特效高級文憑畢業生，主修動畫分流。手繪基礎扎實，能由鉛筆設定稿完整發展角色造型、表情與解剖細節；亦修讀 3D 角色建模、Motion &amp; Performance、Previsualization 及動畫後期製作，具備由概念到成品的製作經驗。曾任 AI Animator，並於創科公司完成數碼創新開發實習，習慣以新工具提升產能。</p>
+      </section>
+      <section>
+        <div class="sec-title">學歷</div>
+        <div class="entry">
+          <div class="top"><div class="org">香港知專設計學院（HKDI）</div><div class="date">2024.09 – 2026.06</div></div>
+          <div class="sub">動畫及視覺特效高級文憑 · 動畫分流（課程編號 DE114110）</div>
+          <div class="note">累積 346 學分 · 畢業平均積點 GPA 2.47 · 2026 年 6 月 12 日獲頒文憑</div>
+          <ul>
+            <li>重點單元：Story Development（A-）、Figure Drawing（B+）、Animation Studio（B+）、3D Avatar Design and Modelling（B）、Mise-en-scène（B）、Previsualization（B-）</li>
+            <li>製作單元：Animation Workflow、Motion and Performance、Animation Post Production、Graduation Project for Animation and Visual Effects</li>
+          </ul>
+        </div>
+        <div class="entry">
+          <div class="top"><div class="org">平安福音中學</div><div class="date">2018.09 – 2024.06</div></div>
+          <div class="sub">NLSI Peace Evangelical Secondary School · 香港中學文憑試 2024</div>
+          <ul>
+            <li>中國語文 3・生物 3・數學 2・視覺藝術 2・英國語文 2（會話 4）・公民與社會發展 達標</li>
+            <li>乙類科目：數碼漫畫設計與製作 — 達標</li>
+          </ul>
+        </div>
+      </section>
+      <section>
+        <div class="sec-title">實習與工作經驗</div>
+        <div class="entry">
+          <div class="top"><div class="org">數碼創新開發員 · 環球創科集團有限公司</div><div class="date">2026.10 – 2026.11</div></div>
+          <div class="sub">勞工處「青年就業計劃」（YETP）工作實習訓練 · 全日制一個月</div>
+          <ul>
+            <li>參與公司數碼內容製作及開發支援工作，於實習期內完成指派項目</li>
+            <li>獲實習機構頒發證書；導師評語：「聰明用功，好學自律，謙虛有禮，盡責守時」</li>
+          </ul>
+        </div>
+        <div class="entry">
+          <div class="top"><div class="org">AI Animator · Centre of National History Education (Hong Kong)</div><div class="date">2025.09 – 2026.01</div></div>
+          <div class="sub">HKDI 企業實習（Industrial Attachment）</div>
+          <ul>
+            <li>以 AI 生成工具製作動畫及視覺素材，配合教學內容的呈現需要</li>
+            <li>參與由概念整理、素材生成到剪輯輸出的製作流程</li>
+          </ul>
+        </div>
+      </section>
+    </div>
+  </div>
+ </div>
+</div>
+
+<!-- ================= 繁體中文 · P2 ================= -->
+<div class="sheet han works">
+ <div class="stack">
+  <div class="p2head">
+    <h2>校內作品選集</h2>
+    <div class="sub">Portfolio<br>Hong Kong Design Institute</div>
+  </div>
+  <p class="lead">以下為 HKDI 修業期間的角色設計與美術基礎習作。方向以鉛筆設定稿為主：先確立角色比例與解剖結構，再延伸至表情、動態與細節設定，作為 3D 建模及動畫製作的基礎。</p>
+  <p class="tip-line">點擊作品可開啟原圖　·　Click any piece to open the original</p>
+  <div class="gallery">
+    <div class="card"><a class="frame" href="assets/originals/o01_bird_wing.jpg" target="_blank" rel="noopener"><img src="assets/work_bird.jpg" alt="生物角色設定"></a>
+      <div class="cap"><div class="t">生物角色設定｜全身三姿</div><div class="d">角色設計 · 鉛筆</div></div></div>
+    <div class="card"><a class="frame" href="assets/originals/o02_heads.jpg" target="_blank" rel="noopener"><img src="assets/work_heads.jpg" alt="角色頭部設定"></a>
+      <div class="cap"><div class="t">角色頭部與表情設定</div><div class="d">角色設計 · 鉛筆</div></div></div>
+    <div class="card"><a class="frame" href="assets/originals/o06_flying.jpg" target="_blank" rel="noopener"><img src="assets/work_o06_flying.jpg" alt="展翅飛行"></a>
+      <div class="cap"><div class="t">展翅飛行姿態研究</div><div class="d">角色設計 · 鉛筆</div></div></div>
+    <div class="card"><a class="frame" href="assets/originals/o09_details.jpg" target="_blank" rel="noopener"><img src="assets/work_o09_details.jpg" alt="眼爪喙細節"></a>
+      <div class="cap"><div class="t">眼・爪・喙細節設定</div><div class="d">角色設計 · 鉛筆</div></div></div>
+    <div class="card motion"><a class="frame" href="videos/2d_animation.mp4" target="_blank" rel="noopener">
+      <div class="play">&#9654;</div>
+      <div class="big">2D 角色動畫</div>
+      <div class="small">點擊觀看 · 5 秒 2D 動畫示範</div>
+    </a><div class="cap"><div class="t">動態作品 01</div><div class="d">2D ANIMATION</div></div></div>
+    <div class="card motion"><a class="frame" href="https://grafx3307.github.io/cammyleung-pages/" target="_blank" rel="noopener">
+      <div class="play">&#9654;</div>
+      <div class="big">AI 生成影像</div>
+      <div class="small">作品類別 · 影片可電郵索取</div>
+    </a><div class="cap"><div class="t">動態作品 02</div><div class="d">AI GENERATIVE</div></div></div>
+    <div class="card motion"><a class="frame" href="https://grafx3307.github.io/cammyleung-pages/" target="_blank" rel="noopener">
+      <div class="play">&#9654;</div>
+      <div class="big">社交短片剪輯</div>
+      <div class="small">作品類別 · 影片可電郵索取</div>
+    </a><div class="cap"><div class="t">動態作品 03</div><div class="d">SOCIAL VIDEO</div></div></div>
+    <div class="card qr"><a class="frame" href="https://grafx3307.github.io/cammyleung-pages/" target="_blank" rel="noopener">
+      <img class="qr" src="assets/qr_portfolio.png" alt="作品集 QR code">
+      <div class="big">更多作品</div>
+      <div class="small">動畫・AI 製作・畢業作品<br>掃描線上看</div>
+      <div class="url">125.59.16.138/cammyleung</div>
+    </a><div class="cap"><div class="t">線上作品集</div><div class="d">PORTFOLIO LINK</div></div></div>
+  </div>
+  <div class="p2foot">
+    <div>線上作品集、動畫及 AI 製作：<span class="pf">125.59.16.138/cammyleung</span><br>2D 動畫／AI 生成／社交短片示範影片可電郵索取</div>
+    <div>梁冬晴 · Leung Tung Ching</div>
+ </div>
+</div>
+</div>
+
+<!-- ================= 简体中文 · P1 ================= -->
+<div class="sheet hans">
+ <div class="pad">
+  <div class="head">
+    <div class="name">
+      <h1>梁冬晴</h1>
+      <div class="latin">Leung Tung Ching</div>
+      <div class="role">动画及视觉特效高级文凭 · 2026 毕业生</div>
+      <div class="tags">角色设计　／　2D・3D 动画　／　AI 内容制作</div>
+    </div>
+    <div class="photo"><img src="assets/photo.jpg" alt="梁冬晴"></div>
+  </div>
+
+  <div class="contact">
+    <div><b>Tel / WhatsApp / WeChat</b>＋852 92655291</div>
+    <div><b>Email</b><a href="mailto:p54017432@gmail.com">p54017432@gmail.com</a></div>
+    <div><b>作品集</b><a href="https://grafx3307.github.io/cammyleung-pages/" target="_blank" rel="noopener" style="color:var(--accent);text-decoration:none;border-bottom:1px solid rgba(168,92,56,.4)">線上觀看 · 掃 QR</a></div>
+    <div><b>所在地</b>香港 · 天水围</div>
+  </div>
+
+  <div class="cols">
+    <aside class="side">
+      <section>
+        <div class="sec-title">专业技能</div>
+        <div class="skill"><div class="k">动画制作</div><div class="v">2D 动画、角色设定稿（三视图／表情／解剖细节）、分镜与 Previsualization、Motion &amp; Performance、后期剪辑合成</div></div>
+        <div class="skill"><div class="k">美术基础</div><div class="v">人体结构、五官与手部素描、动物解剖观察、构图与 Mise-en-scène</div></div>
+        <div class="skill"><div class="k">3D 制作</div><div class="v">角色建模、3D Avatar 设计与造型调整</div></div>
+        <div class="skill"><div class="k">数码与 AI</div><div class="v">AI 图像／动画生成工具、社交媒体内容制作</div></div>
+        <div class="skill"><div class="k">软件</div><div class="v">Adobe After Effects、Adobe Photoshop</div></div>
+      </section>
+      <section>
+        <div class="sec-title">求职意向</div>
+        <div class="skill"><div class="v">期望薪酬：面议 —— 初毕业以学习及累积实战经验为先<br>可到职日期：即时<br>工作态度：不怕辛苦，愿意配合加班、轮班及外勤</div></div>
+      </section>
+      <section>
+        <div class="sec-title">语言</div>
+        <div class="skill"><div class="v">粤语（母语）<br>普通话（会话及简报）<br>英语（DSE 英文 2，会话 4）</div></div>
+      </section>
+      <section>
+        <div class="sec-title">工作特质</div>
+        <div class="chips">
+          <span class="chip">准时交付</span><span class="chip">主动学习</span>
+          <span class="chip">团队协作</span><span class="chip">细节导向</span>
+        </div>
+        <div class="v" style="font-size:10.8px;color:var(--sub);margin-top:5px;line-height:1.6">团队协作单元获 Merit 评级；实习导师评语：「聪明用功，好学自律，谦虚有礼，尽责守时」。</div>
+      </section>
+    </aside>
+
+    <div class="main">
+      <section>
+        <div class="sec-title">个人简介</div>
+        <p class="profile">应届香港知专设计学院（HKDI）动画及视觉特效高级文凭毕业生，主修动画分流。手绘基础扎实，能由铅笔设定稿完整发展角色造型、表情与解剖细节；亦修读 3D 角色建模、Motion &amp; Performance、Previsualization 及动画后期制作，具备由概念到成品的制作经验。曾任 AI Animator，并于创科公司完成数码创新开发实习，习惯以新工具提升产能。</p>
+      </section>
+      <section>
+        <div class="sec-title">学历</div>
+        <div class="entry">
+          <div class="top"><div class="org">香港知专设计学院（HKDI）</div><div class="date">2024.09 – 2026.06</div></div>
+          <div class="sub">动画及视觉特效高级文凭 · 动画分流（课程编号 DE114110）</div>
+          <div class="note">累积 346 学分 · 毕业平均积点 GPA 2.47 · 2026 年 6 月 12 日获颁文凭</div>
+          <ul>
+            <li>重点单元：Story Development（A-）、Figure Drawing（B+）、Animation Studio（B+）、3D Avatar Design and Modelling（B）、Mise-en-scène（B）、Previsualization（B-）</li>
+            <li>制作单元：Animation Workflow、Motion and Performance、Animation Post Production、Graduation Project for Animation and Visual Effects</li>
+          </ul>
+        </div>
+        <div class="entry">
+          <div class="top"><div class="org">平安福音中学</div><div class="date">2018.09 – 2024.06</div></div>
+          <div class="sub">NLSI Peace Evangelical Secondary School · 香港中学文凭试 2024</div>
+          <ul>
+            <li>中国语文 3・生物 3・数学 2・视觉艺术 2・英国语文 2（会话 4）・公民与社会发展 达标</li>
+            <li>乙类科目：数码漫画设计与制作 — 达标</li>
+          </ul>
+        </div>
+      </section>
+      <section>
+        <div class="sec-title">实习与工作经验</div>
+        <div class="entry">
+          <div class="top"><div class="org">数码创新开发员 · 环球创科集团有限公司</div><div class="date">2026.10 – 2026.11</div></div>
+          <div class="sub">劳工处「青年就业计划」（YETP）工作实习训练 · 全日制一个月</div>
+          <ul>
+            <li>参与公司数码内容制作及开发支援工作，于实习期内完成指派项目</li>
+            <li>获实习机构颁发证书；导师评语：「聪明用功，好学自律，谦虚有礼，尽责守时」</li>
+          </ul>
+        </div>
+        <div class="entry">
+          <div class="top"><div class="org">AI Animator · Centre of National History Education (Hong Kong)</div><div class="date">2025.09 – 2026.01</div></div>
+          <div class="sub">HKDI 企业实习（Industrial Attachment）</div>
+          <ul>
+            <li>以 AI 生成工具制作动画及视觉素材，配合教学内容的呈现需要</li>
+            <li>参与由概念整理、素材生成到剪辑输出的制作流程</li>
+          </ul>
+        </div>
+      </section>
+    </div>
+  </div>
+ </div>
+</div>
+
+<!-- ================= 简体中文 · P2 ================= -->
+<div class="sheet hans works">
+ <div class="stack">
+  <div class="p2head">
+    <h2>校内作品选集</h2>
+    <div class="sub">Portfolio<br>Hong Kong Design Institute</div>
+  </div>
+  <p class="lead">以下为 HKDI 修业期间的角色设计与美术基础习作。方向以铅笔设定稿为主：先确立角色比例与解剖结构，再延伸至表情、动态与细节设定，作为 3D 建模及动画制作的基础。</p>
+  <p class="tip-line">点击作品可开启原图　·　Click any piece to open the original</p>
+  <div class="gallery">
+    <div class="card"><a class="frame" href="assets/originals/o01_bird_wing.jpg" target="_blank" rel="noopener"><img src="assets/work_bird.jpg" alt="生物角色设定"></a>
+      <div class="cap"><div class="t">生物角色设定｜全身三姿</div><div class="d">角色设计 · 铅笔</div></div></div>
+    <div class="card"><a class="frame" href="assets/originals/o02_heads.jpg" target="_blank" rel="noopener"><img src="assets/work_heads.jpg" alt="角色头部设定"></a>
+      <div class="cap"><div class="t">角色头部与表情设定</div><div class="d">角色设计 · 铅笔</div></div></div>
+    <div class="card"><a class="frame" href="assets/originals/o06_flying.jpg" target="_blank" rel="noopener"><img src="assets/work_o06_flying.jpg" alt="展翅飞行"></a>
+      <div class="cap"><div class="t">展翅飞行姿态研究</div><div class="d">角色设计 · 铅笔</div></div></div>
+    <div class="card"><a class="frame" href="assets/originals/o09_details.jpg" target="_blank" rel="noopener"><img src="assets/work_o09_details.jpg" alt="眼爪喙细节"></a>
+      <div class="cap"><div class="t">眼・爪・喙细节设定</div><div class="d">角色设计 · 铅笔</div></div></div>
+    <div class="card motion"><a class="frame" href="videos/2d_animation.mp4" target="_blank" rel="noopener">
+      <div class="play">&#9654;</div>
+      <div class="big">2D 角色动画</div>
+      <div class="small">点击查看 · 5 秒 2D 动画示范</div>
+    </a><div class="cap"><div class="t">動態作品 01</div><div class="d">2D ANIMATION</div></div></div>
+    <div class="card motion"><a class="frame" href="https://grafx3307.github.io/cammyleung-pages/" target="_blank" rel="noopener">
+      <div class="play">&#9654;</div>
+      <div class="big">AI 生成影像</div>
+      <div class="small">作品類別 · 影片可電郵索取</div>
+    </a><div class="cap"><div class="t">動態作品 02</div><div class="d">AI GENERATIVE</div></div></div>
+    <div class="card motion"><a class="frame" href="https://grafx3307.github.io/cammyleung-pages/" target="_blank" rel="noopener">
+      <div class="play">&#9654;</div>
+      <div class="big">社交短片剪辑</div>
+      <div class="small">作品類別 · 影片可電郵索取</div>
+    </a><div class="cap"><div class="t">動態作品 03</div><div class="d">SOCIAL VIDEO</div></div></div>
+    <div class="card qr"><a class="frame" href="https://grafx3307.github.io/cammyleung-pages/" target="_blank" rel="noopener">
+      <img class="qr" src="assets/qr_portfolio.png" alt="作品集 QR code">
+      <div class="big">更多作品</div>
+      <div class="small">动画・AI 制作・毕业作品<br>扫描线上看</div>
+      <div class="url">125.59.16.138/cammyleung</div>
+    </a><div class="cap"><div class="t">线上作品集</div><div class="d">PORTFOLIO LINK</div></div></div>
+  </div>
+  <div class="p2foot">
+    <div>线上作品集、动画及 AI 制作：<span class="pf">125.59.16.138/cammyleung</span><br>2D 动画／AI 生成／社交短片示范影片可电邮索取</div>
+    <div>梁冬晴 · Leung Tung Ching</div>
+ </div>
+</div>
+</div>
+
+<!-- ================= English · P1 ================= -->
+<div class="sheet en">
+ <div class="pad">
+  <div class="head">
+    <div class="name">
+      <h1 style="font-family:Georgia,'Times New Roman',serif;font-size:35px;letter-spacing:.02em">Leung Tung Ching</h1>
+      <div class="latin" style="letter-spacing:.18em">梁冬晴</div>
+      <div class="role" style="font-family:Georgia,serif">Higher Diploma in Animation &amp; Visual Effects — Class of 2026</div>
+      <div class="tags">Character Design　/　2D &amp; 3D Animation　/　AI Content Production</div>
+    </div>
+    <div class="photo"><img src="assets/photo.jpg" alt="Leung Tung Ching"></div>
+  </div>
+
+  <div class="contact">
+    <div><b>Tel / WhatsApp / WeChat</b>+852 92655291</div>
+    <div><b>Email</b><a href="mailto:p54017432@gmail.com">p54017432@gmail.com</a></div>
+    <div><b>Portfolio</b><a href="https://grafx3307.github.io/cammyleung-pages/" target="_blank" rel="noopener" style="color:var(--accent);text-decoration:none;border-bottom:1px solid rgba(168,92,56,.4)">View online / scan QR</a></div>
+    <div><b>Based in</b>Hong Kong</div>
+  </div>
+
+  <div class="cols">
+    <aside class="side">
+      <section>
+        <div class="sec-title">Skills</div>
+        <div class="skill"><div class="k">Animation</div><div class="v">2D animation, character model sheets (turnarounds, expressions, anatomical detail), storyboard &amp; previsualisation, motion &amp; performance, post-production</div></div>
+        <div class="skill"><div class="k">Art Fundamentals</div><div class="v">Human anatomy, facial &amp; hand studies, animal anatomy observation, composition &amp; mise-en-scène</div></div>
+        <div class="skill"><div class="k">3D</div><div class="v">Character modelling, 3D avatar design</div></div>
+        <div class="skill"><div class="k">Digital &amp; AI</div><div class="v">AI image / animation generation tools, social media content production</div></div>
+        <div class="skill"><div class="k">Software</div><div class="v">Adobe After Effects, Adobe Photoshop</div></div>
+      </section>
+      <section>
+        <div class="sec-title">Career Intent</div>
+        <div class="skill"><div class="v">Salary expectation: negotiable — as a new graduate, learning and hands-on experience come first<br>Availability: immediate<br>Attitude: happy to put in the hours, including overtime, shift work and fieldwork</div></div>
+      </section>
+      <section>
+        <div class="sec-title">Languages</div>
+        <div class="skill"><div class="v">Cantonese (native)<br>Putonghua (conversation &amp; presentation)<br>English (HKDSE Level 2, Speaking 4)</div></div>
+      </section>
+      <section>
+        <div class="sec-title">Working Style</div>
+        <div class="chips">
+          <span class="chip">On-time delivery</span><span class="chip">Fast learner</span>
+          <span class="chip">Team player</span><span class="chip">Detail-oriented</span>
+        </div>
+        <div class="v" style="font-size:10.8px;color:var(--sub);margin-top:5px;line-height:1.6">Merit grade in Collaborative Teamwork &amp; Social Engagement. Mentor's comment: “Bright and diligent, eager to learn, humble and polite, reliable and punctual.”</div>
+      </section>
+    </aside>
+
+    <div class="main">
+      <section>
+        <div class="sec-title">Profile</div>
+        <p class="profile">Fresh graduate of the Higher Diploma in Animation and Visual Effects at Hong Kong Design Institute, specialising in the Animation stream. Strong foundation in freehand drawing — able to develop a character from pencil model sheets through to expression, proportion and anatomical detail — combined with coursework in 3D character modelling, motion &amp; performance, previsualisation and post-production. Experienced as an AI Animator and as a digital innovation trainee in a tech company; quick to adopt new tools.</p>
+      </section>
+      <section>
+        <div class="sec-title">Education</div>
+        <div class="entry">
+          <div class="top"><div class="org">Hong Kong Design Institute (HKDI)</div><div class="date">Sep 2024 – Jun 2026</div></div>
+          <div class="sub">Higher Diploma in Animation and Visual Effects · Animation stream (DE114110)</div>
+          <div class="note">346 credits attained · Award GPA 2.47 · Awarded 12 June 2026</div>
+          <ul>
+            <li>Key modules: Story Development (A-), Figure Drawing (B+), Animation Studio (B+), 3D Avatar Design and Modelling (B), Mise-en-scène (B), Previsualization (B-)</li>
+            <li>Production modules: Animation Workflow, Motion and Performance, Animation Post Production, Graduation Project for Animation and Visual Effects</li>
+          </ul>
+        </div>
+        <div class="entry">
+          <div class="top"><div class="org">NLSI Peace Evangelical Secondary School</div><div class="date">Sep 2018 – Jun 2024</div></div>
+          <div class="sub">Hong Kong Diploma of Secondary Education (HKDSE) 2024</div>
+          <ul>
+            <li>Chinese Language 3 · Biology 3 · Mathematics 2 · Visual Arts 2 · English Language 2 (Speaking 4) · Citizenship and Social Development Attained</li>
+            <li>Category B subject: Digital Comic Design and Production — Attained</li>
+          </ul>
+        </div>
+      </section>
+      <section>
+        <div class="sec-title">Experience</div>
+        <div class="entry">
+          <div class="top"><div class="org">Digital Innovation Developer · Global Tech Group Ltd.</div><div class="date">Oct – Nov 2026</div></div>
+          <div class="sub">Youth Employment and Training Programme (YETP) · one-month full-time placement</div>
+          <ul>
+            <li>Supported digital content production and development tasks, delivering the assigned project within the placement period</li>
+            <li>Certificate of Accomplishment awarded; mentor's comment: “Bright and diligent, eager to learn, humble and polite, reliable and punctual.”</li>
+          </ul>
+        </div>
+        <div class="entry">
+          <div class="top"><div class="org">AI Animator · Centre of National History Education (Hong Kong)</div><div class="date">Sep 2025 – Jan 2026</div></div>
+          <div class="sub">Industrial Attachment, HKDI</div>
+          <ul>
+            <li>Produced animation and visual assets with AI generation tools to support educational content</li>
+            <li>Worked through the pipeline from concept and asset generation to edited output</li>
+          </ul>
+        </div>
+      </section>
+    </div>
+  </div>
+ </div>
+</div>
+
+<!-- ================= English · P2 ================= -->
+<div class="sheet en works">
+ <div class="stack">
+  <div class="p2head">
+    <h2 style="font-family:Georgia,serif;letter-spacing:.02em">Selected Student Work</h2>
+    <div class="sub">Portfolio<br>Hong Kong Design Institute</div>
+  </div>
+  <p class="lead">Character design and art-fundamentals studies produced during my Higher Diploma. The approach is pencil-based: establish proportion and anatomical structure first, then extend into expression, movement and detail sheets that can feed into 3D modelling and animation.</p>
+  <p class="tip-line">Click any piece to open the original</p>
+  <div class="gallery">
+    <div class="card"><a class="frame" href="assets/originals/o01_bird_wing.jpg" target="_blank" rel="noopener"><img src="assets/work_bird.jpg" alt="Creature design"></a>
+      <div class="cap"><div class="t">Creature Design — Three Poses</div><div class="d">CHARACTER DESIGN · PENCIL</div></div></div>
+    <div class="card"><a class="frame" href="assets/originals/o02_heads.jpg" target="_blank" rel="noopener"><img src="assets/work_heads.jpg" alt="Head and expression"></a>
+      <div class="cap"><div class="t">Head &amp; Expression Sheet</div><div class="d">CHARACTER DESIGN · PENCIL</div></div></div>
+    <div class="card"><a class="frame" href="assets/originals/o06_flying.jpg" target="_blank" rel="noopener"><img src="assets/work_o06_flying.jpg" alt="Flying pose"></a>
+      <div class="cap"><div class="t">Flying Pose Study</div><div class="d">CHARACTER DESIGN · PENCIL</div></div></div>
+    <div class="card"><a class="frame" href="assets/originals/o09_details.jpg" target="_blank" rel="noopener"><img src="assets/work_o09_details.jpg" alt="Eye claw beak"></a>
+      <div class="cap"><div class="t">Eye, Claw &amp; Beak Details</div><div class="d">CHARACTER DESIGN · PENCIL</div></div></div>
+    <div class="card motion"><a class="frame" href="videos/2d_animation.mp4" target="_blank" rel="noopener">
+      <div class="play">&#9654;</div>
+      <div class="big">2D Character Animation</div>
+      <div class="small">Click to play · 5s 2D animation demo</div>
+    </a><div class="cap"><div class="t">動態作品 01</div><div class="d">2D ANIMATION</div></div></div>
+    <div class="card motion"><a class="frame" href="https://grafx3307.github.io/cammyleung-pages/" target="_blank" rel="noopener">
+      <div class="play">&#9654;</div>
+      <div class="big">AI-Generated Imagery</div>
+      <div class="small">作品類別 · 影片可電郵索取</div>
+    </a><div class="cap"><div class="t">動態作品 02</div><div class="d">AI GENERATIVE</div></div></div>
+    <div class="card motion"><a class="frame" href="https://grafx3307.github.io/cammyleung-pages/" target="_blank" rel="noopener">
+      <div class="play">&#9654;</div>
+      <div class="big">Social Short-Form Video</div>
+      <div class="small">作品類別 · 影片可電郵索取</div>
+    </a><div class="cap"><div class="t">動態作品 03</div><div class="d">SOCIAL VIDEO</div></div></div>
+    <div class="card qr"><a class="frame" href="https://grafx3307.github.io/cammyleung-pages/" target="_blank" rel="noopener">
+      <img class="qr" src="assets/qr_portfolio.png" alt="作品集 QR code">
+      <div class="big">More Work</div>
+      <div class="small">ANIMATION · AI PRODUCTION · FINAL PROJECT<br>Scan to view online</div>
+      <div class="url">125.59.16.138/cammyleung</div>
+    </a><div class="cap"><div class="t">Online Portfolio</div><div class="d">PORTFOLIO LINK</div></div></div>
+  </div>
+  <div class="p2foot">
+    <div>Online portfolio, animation &amp; AI work: <span class="pf">125.59.16.138/cammyleung</span><br>2D animation / AI-generated imagery / social video demos available on request</div>
+    <div>Leung Tung Ching</div>
+ </div>
+</div>
+</div>
+
+</div>
+
+<!-- ================= 證書區（只在網頁顯示） ================= -->
+<section class="docs">
+  <div class="kicker">CERTIFICATES &amp; RECORDS</div>
+  <h3>證書與成績</h3>
+  <p class="dlead">下列文件已將身份證號碼遮罩為 <b>S069XXX(X)</b>，每份均為獨立 A4 PDF，可單獨列印或於投遞時選附。點擊卡片即可開啟檔案。</p>
+  <div class="doc-grid">
+    <a class="doc" href="assets/certs/01.pdf" target="_blank" rel="noopener">
+      <div class="thumb wide"><img src="assets/certs/01.jpg" alt="HKDSE 成績通知書"></div>
+      <div class="dt"><strong>香港中學文憑試<br>成績通知書</strong><span>HKDSE 2024 · 1 頁</span><em>A4 橫向</em></div>
+    </a>
+    <a class="doc" href="assets/certs/02.pdf" target="_blank" rel="noopener">
+      <div class="thumb"><img src="assets/certs/02.jpg" alt="HKDI 學業成績證明書"></div>
+      <div class="dt"><strong>HKDI 學業成績<br>證明書</strong><span>動畫及視覺特效 · 5 頁</span><em>含非學術成就</em></div>
+    </a>
+    <a class="doc" href="assets/certs/03.pdf" target="_blank" rel="noopener">
+      <div class="thumb"><img src="assets/certs/03.jpg" alt="工作實習訓練證書"></div>
+      <div class="dt"><strong>工作實習訓練<br>證書</strong><span>YETP · 環球創科集團 · 1 頁</span><em>2026.10–11</em></div>
+    </a>
+    <a class="doc" href="assets/certs/04.pdf" target="_blank" rel="noopener">
+      <div class="thumb"><img src="assets/certs/04.jpg" alt="中學畢業證書"></div>
+      <div class="dt"><strong>中學畢業證書</strong><span>平安福音中學 · 1 頁</span><em>2024.06</em></div>
+    </a>
+  </div>
+  <p class="dnote">列印提示：上方「列印 / 存成 A4 PDF」只會輸出履歷（1 頁）及作品選集（1 頁）；證書請點擊卡片個別開啟後列印。<br>紙張 A4、邊界「無」、勾選「背景圖形」即可。</p>
+</section>
+
+<p class="hint" style="text-align:center;color:#8b857c;font-size:12px;padding:0 20px 44px;line-height:1.9">
+  三語切換：右上角按鈕 · 列印即成 A4（繁體／简体／English 各 2 頁：履歷 + 作品選集）　·　手機掃描作品集 QR 可開啟線上完整作品
+</p>
+
+<script>
+function setLang(l){
+  document.body.className = 'lang-' + l;
+  document.getElementById('btnHan').classList.toggle('active',  l === 'han');
+  document.getElementById('btnHans').classList.toggle('active', l === 'hans');
+  document.getElementById('btnEn').classList.toggle('active',   l === 'en');
+  document.documentElement.lang = (l === 'en') ? 'en' : (l === 'hans' ? 'zh-Hans' : 'zh-Hant');
+}
+(function(){
+  var h = (location.hash || '').replace('#','');
+  if (h === 'hans' || h === 'en' || h === 'han') setLang(h);
+})();
+</script>
+</body>
+</html>
